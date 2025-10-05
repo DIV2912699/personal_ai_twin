@@ -1,0 +1,6 @@
+{
+  "user_name": "Divyanshu",
+  "sleep_hours": [7, 6, 5, 8, 7],
+  "meetings": ["Project call at 10 AM", "Doctor appointment at 5 PM"],
+  "fitness": ["Jogging at 6 AM", "Gym at 5 PM"]
+}

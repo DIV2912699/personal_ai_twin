@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🤖 Personal AI Digital Twin + Social Proxy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 Personal AI Digital Twin</h1>
+    <div class="section">
+      <h2>Personalized AI Assistant</h2>
+      <input id="userId" type="text" placeholder="Enter User ID (e.g. user1)" />
+      <textarea id="userQuery" placeholder="Ask your AI assistant..."></textarea>
+      <button onclick="sendPersonalQuery()">Ask Assistant</button>
+      <pre id="personalResponse"></pre>
+    </div>
+
+    <div class="section">
+      <h2>🌍 Social Proxy AI</h2>
+      <input id="topic" type="text" placeholder="Enter topic (e.g. AI in education)" />
+      <button onclick="sendSocialQuery()">Get Insights</button>
+      <pre id="socialResponse"></pre>
+    </div>
+  </div>
+
+  <script>
+    async function sendPersonalQuery() {
+      const userId = document.getElementById('userId').value || 'user1';
+      const query = document.getElementById('userQuery').value;
+      const res = await fetch('/user_analyze', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ user_id: userId, query })
+      });
+      const data = await res.json();
+      document.getElementById('personalResponse').textContent = data.personalized_response || data.error;
+    }
+
+    async function sendSocialQuery() {
+      const topic = document.getElementById('topic').value || 'AI news';
+      const res = await fetch('/social_proxy', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ topic })
+      });
+      const data = await res.json();
+      document.getElementById('socialResponse').textContent = data.social_insights || data.error;
+    }
+  </script>
+</body>
+</html>
+
